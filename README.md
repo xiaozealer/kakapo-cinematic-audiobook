@@ -1,23 +1,16 @@
 # Cinematic Audiobook for Kakapo
 
-Give a book a cast, direct the voices, and place editable music, ambience and sound effects against the recorded narration. This is a standalone [Kakapo](https://github.com/xiaozealer/kakapo) workflow plugin.
+Two Markdown skills for [Kakapo](https://github.com/xiaozealer/kakapo) work independently of the workflow plugin. They contain directions for the agent and scene planner. Studio provides the tools, models and approval controls.
 
-## Install
+- [Cinematic storytelling](skills/cinematic-storytelling.md) directs a passage, from delivery and pacing to sustained ambience and individual sound cues. This repository maintains the original. Studio also ships a pinned copy for offline use.
+- [Cinematic audiobook production](skills/produce.md) guides production across chapters, starting with a short preview and carrying the approved choices forward.
 
-Requires a Studio build with book workflow plugins from [Kakapo PR #17](https://github.com/xiaozealer/kakapo/pull/17). Kakapo 0.5.5 predates this feature.
+## Use a skill
 
-In **Settings → Plugins**, search the community directory for **Cinematic audiobook** or enter this repository URL. Review the source and version before installing. You can also download the [release ZIP](https://github.com/xiaozealer/kakapo-cinematic-audiobook/releases/latest) and use Studio’s **Add Plugin…** dialog.
+In a Studio build with the skill library, import the raw Markdown file from **AI Kakapo → Skills → Import**. Check the instructions and enable the copy. If the same revision is already available, use that copy. Choose it for a chat or in **Scene plan** in the chapter editor. Start with a short passage and listen before applying it. Model requirements depend on what you want to render.
 
-## Try it
+## Workflow plugin v1
 
-Open a book chapter and select **Cinematic audiobook…** or choose it from **Book workflow…**. Pick chapters and layers. Try a brief such as “Keep the narrator intimate. Use music sparingly and leave longer pauses bare.”
-
-- **Preview opening** saves casting and up to eight lines of new narration for the open chapter. Compare mixes without changing the backing tracks.
-- **Produce** fills gaps in the narration, scores the chosen chapters, and exports a mix for each. A longer passage can lead to different scoring choices. Existing recordings and hand-edited tracks stay in place.
-- Use the chapter timeline to change or remove cues. Sound effects require evidence in the text and a supported sound. Some passages will remain quiet.
-
-## How it works
-
-Studio reads [plugin.toml](plugin.toml) and provides the execution engine. The plugin has no executable worker, model weights, environment setup, platform-specific build or network access of its own. Your configured speech and language models determine hardware requirements, data handling and available performance controls. The built-in score and sound library supply the backing. The workflow saves audio, edits and exports in your Studio workspace.
+The [released ZIP](https://github.com/xiaozealer/kakapo-cinematic-audiobook/releases/tag/v1.0.0) targets the separate book workflow interface proposed in [Kakapo PR #17](https://github.com/xiaozealer/kakapo/pull/17). Use the Markdown files above with builds that only support skills. Changing a skill here does not change that published ZIP.
 
 The plugin is licensed under [AGPL-3.0-only](LICENSE). Check the terms for your book, voices, models and other assets separately.
